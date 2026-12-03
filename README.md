@@ -16,7 +16,7 @@ ideas.
 
 ## Core Specs
 - **Backend:** Python, Flask, SQLite (with FTS5 full-text search)
-- **ML Model:** LinearSVC (`services/classifier.joblib`)
+- **ML Model:** LinearSVC (`services/classifier.joblib`), model was trained by us using keywords in the ocr scanned text.
 - **Categories:** 14 document categories mapped to 4 visibility groups (`Faculty`, `Department`, `Students`, `Restricted`)
 - **Confidence Threshold:** `< 0.35` automatically flagged as `needs review` (red); confident predictions highlighted in green
 - **OCR & Extraction:** Local OCR (`services/ocr.py`) + automated extraction of dates, names, roll numbers, reference numbers, and amounts (`services/extractor.py`)
