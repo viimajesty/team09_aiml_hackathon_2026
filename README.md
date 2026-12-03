@@ -1,4 +1,4 @@
-# AI/ML Hackathon 2026 Finalists
+# AI/ML Hackathon 2026 Finals
 ## Submission by Team 09
 ## Vivek Kadre 20269220
 ## Siddhanth Podugu 20269190
