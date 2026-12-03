@@ -1,68 +1,39 @@
-# Smart Department Document Hub
+# AI/ML Hackathon 2026 Finalists
+## Submission by Team 09
+## Vivek Kadre 20269220
+## Siddhanth Podugu 20269190
 
-A local hackathon prototype covering upload, OCR, extraction, classification,
-SQLite persistence, search, CSV export, preview, version history, roles and audit logs.
+---
 
-## Dataset inspection findings
+## Problem 1: Smart Department Document Management Hub
+Build a clean, full-stack web application where staff can drop in raw scanned
+PDFs or images, and the system automatically reads the text (OCR), sorts each document into
+the right university category, extracts dates and names, connects related records and protects
+sensitive records with strict role-based login, you are free to roam around and play with your
+ideas.
 
-The supplied ZIP contains 500 scanned, single-page PDF files. PDFs have no
-embedded text, so OCR is required. Filenames follow `DOC-<record>-<code>.pdf`.
-The suffix codes 01–15 correspond to 15 recurring document templates. The
-challenge brief mentions 14 categories, so confirm the official category list
-with organizers before final submission. This starter currently supports all
-15 observed dataset types.
+---
 
-## Setup on macOS
+## Core Specs
+- **Backend:** Python, Flask, SQLite (with FTS5 full-text search)
+- **ML Model:** LinearSVC (`services/classifier.joblib`)
+- **Categories:** 14 document categories mapped to 4 visibility groups (`Faculty`, `Department`, `Students`, `Restricted`)
+- **Confidence Threshold:** `< 0.35` automatically flagged as `needs review` (red); confident predictions highlighted in green
+- **OCR & Extraction:** Local OCR (`services/ocr.py`) + automated extraction of dates, names, roll numbers, reference numbers, and amounts (`services/extractor.py`)
+- **Upload Limits:** Max 20 files per batch, 20 MB per file (`PDF`, `PNG`, `JPG`, `JPEG`, `TIF`, `TIFF`, `WEBP`)
+- **Deduplication:** SHA-256 file hashing prevents duplicate active uploads
 
+## Key Features
+- **Search & Filtering:** Full-text search across filenames, OCR text, roll numbers, reference numbers, categories, groups, and date ranges
+- **Admin Uploader Filter:** Dropdown to view all files uploaded by a specific user
+- **Role-Based Access Control (5 Tiers):** `Admin`, `Faculty`, `Staff`, `Viewer`, `Student` (students only view their own allowed records matched by roll number)
+- **Versioning & Audit Trail:** Retains full document version history; logs uploads, OCR runs, edits, deletions, and password changes (exportable to CSV)
+- **Security:** Arithmetic CAPTCHA on login, hashed passwords, Admin-only user creation and password reset
+- **UI:** Responsive layout with persistent Light/Dark mode toggle
+- **Deployment:** Hosted on custom domain behind Cloudflare (DDoS protection + SSL/TLS)
+
+## Quick Start
 ```bash
-brew install tesseract
-python3 -m venv venv
-source venv/bin/activate
 pip install -r requirements.txt
 python app.py
-```
 
-Open http://127.0.0.1:5000
-
-Initial login:
-- username: `admin`
-- password: `ChangeMe123!`
-
-Create a different admin password immediately. Set a strong random `SECRET_KEY`
-environment variable before use.
-
-## Train classifier on the supplied mixed dataset
-
-Extract `dataset.zip` to a folder, then run:
-
-```bash
-python train_classifier.py /path/to/dataset
-```
-
-The training script uses the two-digit suffix as the dataset label, OCRs
-labelled PDFs, trains TF-IDF + LinearSVC, prints held-out metrics, and saves
-`services/classifier.joblib`. New uploaded documents are classified from OCR
-text; their filenames are not used as labels.
-
-## Current limitations to understand before the live demo
-
-- Dataset-derived categories are 15 observed document templates; confirm
-  whether organizers expect 14 broader categories.
-- The trained LinearSVC confidence is a rough normalized decision score,
-  not a calibrated probability. Treat it as a review signal, not certainty.
-- Regex metadata extraction is heuristic and OCR can misread fields.
-- Date search currently expects ISO dates in stored metadata; raw OCR text
-  search can still locate alternate date spellings.
-- This is a hackathon/local prototype, not a production security system.
-  Audit rows are append-only through the app but SQLite admins can alter them.
-- For deployment, add CSRF protection, rate limiting, malware scanning,
-  robust file signature validation, encrypted backups, secure secret handling,
-  stricter role-to-record ownership rules, and database-level audit protections.
-- The default Student policy only exposes Internship, Scholarship and BTech
-  Project records matching the student's extracted roll number. Check the
-  actual institutional policy with organizers.
-
-## Notes
-
-Uploaded files are stored under `uploads/`; SQLite data is in
-`department_hub.db`. Back up both together.
