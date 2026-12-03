@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="card" style="max-width:440px;margin:8vh auto;padding:34px"><div style="text-align:center;margin-bottom:28px"><h1 style="font-size:25px">Welcome back</h1><p style="font-size:13px;margin:6px 0 0">Sign in to Smart Department Document Hub</p></div>
+<form method="post"><label>Username</label><input name="username" required style="width:100%"><label>Password</label><input type="password" name="password" required style="width:100%"><label>Prove you are human by solving this: {{ captcha_question }}</label><input name="captcha" inputmode="numeric" required placeholder="Enter answer" style="width:100%;margin-bottom:20px"><button style="width:100%">Sign in</button></form>
+<p style="margin:22px 0 0;text-align:center"><!--<small>Initial admin: admin / ChangeMe123! — change this immediately.</small>--></p></div>{% endblock %}
