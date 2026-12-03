@@ -30,7 +30,7 @@ ideas.
 - **Versioning & Audit Trail:** Retains full document version history; logs uploads, OCR runs, edits, deletions, and password changes (exportable to CSV)
 - **Security:** Arithmetic CAPTCHA on login, hashed passwords, Admin-only user creation and password reset
 - **UI:** Responsive layout with persistent Light/Dark mode toggle
-- **Deployment:** Hosted on custom domain behind Cloudflare (DDoS protection + SSL/TLS)
+- **Deployment:** Hosted on custom domain behind Cloudflare (DDoS protection + SSL/TLS). It is publically accessible at https://records.vivekkadre.com
 
 ## Quick Start
 ```bash
